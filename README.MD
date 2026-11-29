@@ -57,31 +57,12 @@ sudo ufw enable
 sudo ufw status
 ```
 Expected output:
-```
-(paste your real ufw status output here)
-```
 
-## 6. Verify
-| Check | Command | Expected |
-|---|---|---|
-| Page is live | `curl localhost` | your HTML |
-| Limited user can't use sudo | `su - webadmin` then `sudo -l` | not allowed |
-| Secrets protected | as webadmin: `cat /etc/shadow` | Permission denied |
-| Starts on boot | `systemctl is-enabled nginx` | enabled |
-| Firewall active | `sudo ufw status` | Status: active |
+Status: active
 
-## Troubleshooting
-**nginx won't start.** Run `sudo nginx -t` to check the config, then
-`journalctl -u nginx -n 20` for the reason.
-
-**"Address already in use".** Another program holds port 80. Find it with
-`sudo ss -tlnp | grep :80` and stop it.
-
-**Page times out from another machine, but works with `curl localhost`.**
-A firewall is blocking port 80. Check `sudo ufw status`.
-
-## What I learned
-- (Three points in your own words. Example: why the firewall rule for
-  SSH must come first.)
-- ...
-- ...
+To                         Action      From
+--                         ------      ----
+22                         ALLOW       Anywhere                  
+80                         ALLOW       Anywhere                  
+22 (v6)                    ALLOW       Anywhere (v6)             
+80 (v6)                    ALLOW       Anywhere (v6)    
