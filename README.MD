@@ -3,7 +3,7 @@
 Take a blank Ubuntu machine to a running, firewalled web server with a
 non-root user. Tested on Ubuntu 24.04 in a Multipass VM.
 
-![My page, served from the new server](docs/"Screenshot 2026-11-29 130040".png)
+![My page, served from the new server](docs/'Screenshot 2026-11-29 130040.png')
 
 ## What you will end up with
 - An nginx web server serving a custom page
